@@ -1,0 +1,62 @@
+# ==============================================================================
+# RUBRIC: AI Engineering, Dev Tools & Indie Product Signals
+# ==============================================================================
+# Tracks genuinely useful open-source releases, agentic workflows, local LLM
+# tricks, and architecture insights while filtering out "THIS AI JUST KILLED X"
+# clickbait and recycled news announcements.
+# ==============================================================================
+
+thresholds:
+  skip_below: 0.32
+  save_above: 0.55
+  top_above: 0.78
+  veto_reject_above: 0.65
+
+author_filter:
+  skip_authors: []
+  max_saved_per_session:
+    reels: 3
+    threads: 4
+
+search_queries:
+  reels:
+    - "ai agent workflow"
+    - "open source ai tool"
+    - "local llm setup"
+    - "developer tools workflow"
+  threads:
+    - "open source github"
+    - "ai coding agent"
+    - "mcp server"
+    - "local whisper"
+
+questions:
+  technical_signal:
+    type: "score"
+    instructions: >-
+      How strong is the real engineering or product signal in this post/Reel?
+      Look for named repositories, real benchmarks, architecture diagrams,
+      non-obvious dev workflows, or honest failure post-mortems.
+    criteria:
+      - "0: Off-topic or pure clickbait ('AI just replaced all programmers!')."
+      - "1: General AI/tech news headline without implementation details."
+      - "2: Useful named tool, library, prompt architecture, or reproducible developer workflow."
+      - "3: Deep engineering insight: concrete benchmarks, open-source implementation trick, or novel agent/system architecture."
+
+  has_actionable_artifact:
+    type: "noul"
+    instructions: >-
+      Does it reference a specific tool, repo, API pattern, command, or concrete
+      implementation detail that a builder can actually test?
+    criteria:
+      true_description: "Names a concrete library, repo, CLI technique, architecture, or measurable result."
+      false_description: "High-level opinion, vague prediction, or engagement bait."
+
+  veto_hype_or_comment_bait:
+    type: "noul"
+    instructions: >-
+      Is this sensationalist AI hype, recycled press-release fluff, or a
+      "comment AI to get my list of 50 tools" funnel?
+    criteria:
+      true_description: "Clickbait hype, comment-bait listicle funnel, or paid newsletter spam."
+      false_description: "Grounded technical content or honest developer build log."

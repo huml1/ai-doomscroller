@@ -1,0 +1,85 @@
+# ==============================================================================
+# RUBRIC: Video Craft, Storytelling, Hooks & Retention Research
+# ==============================================================================
+# Finds practical breakdowns of hooks, viewer retention, thumbnails/CTR,
+# pacing, and video-essay production — while instantly vetoing engagement-bait
+# funnels ("comment WORD to get the link") and niche tier-list slop.
+# ==============================================================================
+
+thresholds:
+  skip_below: 0.28
+  save_above: 0.52
+  top_above: 0.74
+  veto_reject_above: 0.65
+
+# Prevent single-creator echo chambers (0 API tokens / 0 Whisper cost once capped)
+author_filter:
+  skip_authors: []
+  max_saved_per_session:
+    reels: 3
+    threads: 4
+
+# Search queries rotated during hybrid mode (`--mode hybrid`)
+search_queries:
+  reels:
+    - "youtube hooks"
+    - "video retention breakdown"
+    - "thumbnail psychology"
+    - "storytelling pacing"
+    - "video essay editing"
+    - "youtube packaging ctr"
+  threads:
+    - "youtube retention"
+    - "video hooks"
+    - "thumbnail ctr"
+    - "storytelling framework"
+    - "video essay"
+
+questions:
+  craft_depth:
+    type: "score"
+    instructions: >-
+      How deeply does this post or video teach concrete video production craft:
+      opening hooks, retention curves (AVD), thumbnail/title psychology (CTR),
+      storytelling structure, editing rhythm, or real analytics case studies?
+      Tier-lists of "best faceless niches", generic motivation, and "1-click AI
+      video generator" promos score 0.
+    criteria:
+      - "0: Off-topic lifestyle/memes, niche tier-list, comment-bait teaser, or 1-click AI tool promo."
+      - "1: Broadly related to content creation or filmmaking without a specific breakdown — worth watching to keep the feed on-topic."
+      - "2: Practical craft breakdown: concrete hook formula, pacing/editing technique, thumbnail before/after, or packaging lesson."
+      - "3: High-signal teardown: real analytics comparison ('300 views vs 2M views'), frame-by-frame hook dissection, or deep storytelling framework."
+
+  has_concrete_takeaway:
+    type: "noul"
+    instructions: >-
+      Does the visual frame, caption, or spoken audio transcript contain a
+      reproducible technique, concrete example, or real data point a creator can
+      immediately apply?
+    criteria:
+      true_description: "Contains a concrete hook example, visual comparison, retention principle, or real analytics insight."
+      false_description: "Vague advice, hype, teaser without substance, or unrelated content."
+
+  veto_comment_bait_or_slop:
+    type: "noul"
+    instructions: >-
+      Is this post an empty engagement-bait funnel or spam?
+      (1) Teaser telling viewers to comment a keyword ("comment LINK / TOOL / GUIDE",
+          "write X in comments", or repetitive single-word comments in Top comments)
+          WITHOUT teaching the core method inside the video/post itself.
+      (2) "Top 10 faceless niches earning $10k/mo" tier-lists or "1-click AI auto-video" ads.
+      EXCEPTION: If the video/transcript ALREADY teaches a complete step-by-step
+      technique and only mentions a bonus resource at the very end, do NOT veto.
+    criteria:
+      true_description: "Empty comment-bait funnel, niche tier-list slop, or spammy tool promo."
+      false_description: "Substantive craft breakdown understandable directly from the post/video."
+
+  veto_offtopic:
+    type: "noul"
+    instructions: >-
+      Is this content completely unrelated to video creation, storytelling,
+      editing, hooks, thumbnails, or audience retention (e.g., cooking, pets,
+      travel, crypto, memes, beauty, real estate)?
+    criteria:
+      true_description: "Clearly off-topic noise with no connection to video craft."
+      false_description: "Directly related to video production, storytelling, YouTube, or creator analytics."

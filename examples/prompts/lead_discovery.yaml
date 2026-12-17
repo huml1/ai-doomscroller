@@ -1,0 +1,73 @@
+# ==============================================================================
+# RUBRIC: Client Acquisition, B2B Outreach & OSINT Playbooks
+# ==============================================================================
+# Surfaces concrete lead-generation workflows, demand-interception triggers,
+# cold/warm outreach structures, and OSINT enrichment methods while rejecting
+# agency ads, motivation fluff, and gated "comment X" funnels.
+# ==============================================================================
+
+thresholds:
+  skip_below: 0.36
+  save_above: 0.54
+  top_above: 0.76
+  veto_reject_above: 0.62
+
+author_filter:
+  skip_authors: []
+  max_saved_per_session:
+    reels: 3
+    threads: 4
+
+search_queries:
+  reels:
+    - "cold outreach workflow"
+    - "b2b lead generation"
+    - "osint lead scraping"
+    - "how to get freelance clients"
+    - "outbound sales case study"
+  threads:
+    - "cold email case study"
+    - "b2b lead generation"
+    - "finding first clients"
+    - "outbound playbook"
+
+questions:
+  playbook_depth:
+    type: "score"
+    instructions: >-
+      Does this post or Reel explain a concrete, actionable client acquisition,
+      outbound outreach, demand interception, or OSINT/data-enrichment method?
+      Generic mindset advice ("believe in yourself", "post every day") scores 0-1.
+    criteria:
+      - "0: Off-topic or pure hype/motivation with no lead-gen or OSINT content."
+      - "1: Adjacent to sales/marketing but generic textbook advice without specifics."
+      - "2: Actionable workflow naming a real lead source, scraping/enrichment method, trigger signal, or first-touch message structure."
+      - "3: Asymmetric playbook or real case study with concrete steps, search queries, conversion numbers, or personalized micro-audit tactics."
+
+  is_reproducible_solo:
+    type: "noul"
+    instructions: >-
+      Can an independent developer, freelancer, or small studio replicate this
+      workflow without enterprise ad budgets or a massive existing audience?
+    criteria:
+      true_description: "Works via targeted search, triggers, OSINT, scraping, cold/warm outreach, partnerships, or focused demos."
+      false_description: "Requires massive ad spend, an existing 100k+ audience, or an enterprise sales team."
+
+  veto_empty_funnel_or_agency_ad:
+    type: "noul"
+    instructions: >-
+      Is this an empty "comment WORD to get my playbook" teaser (without sharing
+      the actual workflow), an agency sales pitch ("DM us for 50 leads"), or
+      hustle-culture flex?
+    criteria:
+      true_description: "Empty comment-bait funnel, agency pitch, course ad, or pure flex."
+      false_description: "Actual tactical breakdown visible directly in the post, frames, or transcript."
+
+  veto_offtopic:
+    type: "noul"
+    instructions: >-
+      Is this unrelated noise (random consumer gadgets, gaming, lifestyle,
+      memes, or generic AI news with no client-acquisition angle)?
+    criteria:
+      true_description: "Unrelated to client acquisition, outreach, sales, or OSINT."
+      false_description: "Directly covers lead generation, outreach, sales case studies, or OSINT."

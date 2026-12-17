@@ -1,0 +1,12 @@
+# Core Android UI automation + Gemini multimodal evaluation
+uiautomator2>=3.2.0
+adbutils>=2.8.0
+google-genai>=1.0.0
+Pillow>=10.0.0
+PyYAML>=6.0
+httpx>=0.27.0
+numpy>=1.26.0
+
+# Optional Stage-3 local audio transcription (comment out if using --no-audio)
+faster-whisper>=1.1.0
+yt-dlp>=2024.12.0

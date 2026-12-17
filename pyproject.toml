@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-doomscroller"
+version = "0.1.0"
+description = "Let an AI agent doomscroll Instagram Reels & Threads for you over Android ADB: zero-429 scrcpy audio capture, local faster-whisper transcription, comment-bait vetoes, and Gemini multimodal scoring."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "huml1" },
+]
+keywords = [
+  "ai-doomscrolling",
+  "doomscrolling",
+  "instagram-reels",
+  "threads",
+  "android",
+  "adb",
+  "uiautomator2",
+  "scrcpy",
+  "faster-whisper",
+  "gemini-api",
+  "gemini-decisions",
+  "ai-agent",
+  "claude-code",
+  "codex",
+  "agents-md",
+  "content-research",
+  "feed-curator",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "uiautomator2>=3.2.0",
+  "adbutils>=2.8.0",
+  "google-genai>=1.0.0",
+  "Pillow>=10.0.0",
+  "PyYAML>=6.0",
+  "httpx>=0.27.0",
+  "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+audio = [
+  "faster-whisper>=1.1.0",
+  "yt-dlp>=2024.12.0",
+]
+cuda = [
+  "nvidia-cublas-cu12",
+  "nvidia-cudnn-cu12",
+  "nvidia-cuda-nvrtc-cu12",
+]
+all = [
+  "faster-whisper>=1.1.0",
+  "yt-dlp>=2024.12.0",
+]
+
+[project.scripts]
+ai-doomscroller = "ai_doomscroller.radar:main"
+
+[project.urls]
+Homepage = "https://github.com/huml1/ai-doomscroller"
+Repository = "https://github.com/huml1/ai-doomscroller"
+Issues = "https://github.com/huml1/ai-doomscroller/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]

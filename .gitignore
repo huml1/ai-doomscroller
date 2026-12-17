@@ -1,0 +1,43 @@
+# Secrets & local configs
+.env
+.env.*
+!.env.example
+config.yaml
+*.secrets.yaml
+cookies.txt
+*password*
+*парол*
+
+# Runtime outputs & caches
+data/
+logs/
+output/
+*.jsonl
+
+# Local tools & portable binaries
+tools/
+
+# Backups & scratch notes
+_backup*/
+NOTES_*.md
+PROJECT_STATE.md
+*.bak
+
+# Python packaging & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

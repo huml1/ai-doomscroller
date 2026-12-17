@@ -1,0 +1,80 @@
+# Technical configuration for ai-doomscroller
+# Copy this file to `config.yaml` and adjust for your Android device and LLM backend.
+
+adb:
+  # Path to `adb` binary. Leave as "adb" to auto-detect from system PATH,
+  # or set an explicit path (e.g., Android SDK platform-tools or emulator's bundled adb.exe).
+  executable: "adb"
+  # ADB device serial or host:port. Leave empty "" to auto-pick the single connected USB/Wi-Fi device.
+  # Examples:
+  #   ""                  -> auto-detect connected USB phone or running AVD
+  #   "emulator-5554"     -> Android Studio AVD
+  #   "127.0.0.1:16416"   -> MuMuPlayer 12/15
+  #   "127.0.0.1:5555"    -> BlueStacks / LDPlayer / Waydroid / Wi-Fi ADB
+  device: ""
+
+session:
+  prompts_file: "examples/prompts/content_research.yaml"
+  expand_caption_prob: 1.0        # Expand full caption + top comments ONLY on Stage-2 (never on Stage-1 SKIP)
+  expand_caption_on_watch: true   # Open comments on topical WATCH items to reinforce algorithm signal
+  screenshots_per_reel: 2         # 1 frame for Stage-1 triage; 2nd frame captured only on WATCH/SAVE/TOP
+  screenshot_gap_sec: [1.4, 2.2]  # Delay before capturing frame #2 (allows subtitles/captions to appear)
+  jpeg_max_width: 540             # Downscale screenshots to keep multimodal token cost low
+  jpeg_quality: 78
+  skip_ads: true                  # Instantly swipe past sponsored posts/reels (0 API tokens)
+
+human_timing:
+  initial_wait_sec: [0.35, 0.65]  # Frame stabilization pause before reading UI hierarchy
+  skip_watch_sec: [0.0, 0.25]     # Fast swipe on rejected items (strong negative signal for feed training)
+  watch_only_sec: [14.0, 22.0]    # Dwell time for topical WATCH items (trains algorithm without saving)
+  save_watch_sec: [20.0, 30.0]    # Full watch time for SAVE/TOP findings
+  after_action_pause_sec: [0.7, 1.5]
+  # Engagement probabilities & hourly safety budgets (disabled via --no-engage)
+  like_prob_on_save: 0.65
+  like_prob_on_top: 0.90
+  bookmark_prob_on_save: 0.45
+  bookmark_prob_on_top: 0.85
+  max_likes_per_hour: 18
+  max_bookmarks_per_hour: 20
+
+network_watchdog:
+  max_stuck_cycles: 3
+  cooldown_sec: 45
+
+decision:
+  # Backend options:
+  #   "gemini-decision" -> Google Gemini Decisions API (`gemini-decision-1`, native calibrated probabilities)
+  #   "gemini-json"     -> Standard Gemini API (`gemini-2.5-flash` / `gemini-3-flash`, structured JSON schema)
+  backend: "gemini-decision"
+  model: "gemini-decision-1"
+  image_resolution: "medium"      # Used by gemini-decision backend ("low" | "medium" | "high")
+  api_key_env: "GEMINI_API_KEY"
+  proxy: ""                       # Optional explicit proxy URL; falls back to HTTP_PROXY/HTTPS_PROXY env vars
+  max_retries: 4
+  retry_base_sec: 4.0
+
+audio_whisper:
+  enabled: true                   # Stage 3: local spoken-word transcription for Reels
+  # Audio capture backend:
+  #   "scrcpy" -> Captures live Android playback audio over ADB (Android 11+, 0 requests to IG, zero HTTP 429)
+  #   "yt_dlp" -> Downloads audio via yt-dlp (requires cookies_file at higher volumes to avoid HTTP 429)
+  source: "scrcpy"
+  scrcpy_exe: ""                  # Leave empty to auto-detect `scrcpy` from PATH (or `./tools/scrcpy/scrcpy`)
+  scrcpy_record_sec: 15           # Seconds of live Reel playback audio to capture
+  scrcpy_audio_source: "playback" # Works even when emulator/host speakers are muted
+  # Optional shared local Whisper HTTP server URL (e.g., "http://127.0.0.1:8765") to avoid loading duplicate VRAM
+  shared_server_url: ""
+  model: "large-v3-turbo"         # "large-v3", "large-v3-turbo", "medium", or "small"
+  device: "cuda"                  # "cuda" (auto-falls back to "cpu" int8 if CUDA is unavailable)
+  compute_type: "float16"
+  beam_size: 1                    # 1 = fast (~2-4s on GPU), 5 = slightly higher accuracy
+  vad_filter: true                # Silero VAD suppresses Whisper hallucinations on background music
+  max_audio_sec: 120
+  download_timeout_sec: 16
+  min_score_for_audio: 0.38       # Borderline WATCH score threshold for Stage-3 "second chance" audio check
+  always_transcribe_save_top: true
+  short_caption_max_chars: 350    # Transcribe borderline WATCH items when caption is shorter than this
+  max_audio_per_hour: 120         # Hourly cap (scrcpy has no IG rate limit; keep <= 20 for yt_dlp)
+  cooldown_after_errors: 4
+  cooldown_sec: 600
+  cookies_file: ""                # Optional Netscape cookies.txt path (only for yt_dlp mode)
